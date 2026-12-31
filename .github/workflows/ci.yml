@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [drylikov]
+  pull_request:
+    branches: [drylikov]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Compile Python files
+        run: python -m py_compile alien.py bullet.py control.py main.py ship.py
+
+      - name: Check required sprite assets
+        run: |
+          test -f images/alien.png
+          test -f images/ship_1.png
