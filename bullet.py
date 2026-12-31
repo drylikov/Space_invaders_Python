@@ -1,9 +1,10 @@
 import pygame
 
+
 class Bullet(pygame.sprite.Sprite):
 
     def __init__(self, screen, ship):
-        # bullet initialization with ship
+        # Bullet initialization with ship
         super(Bullet, self).__init__()
         self.screen = screen
         self.rect = pygame.Rect(0, 0, 4, 12)
@@ -14,10 +15,10 @@ class Bullet(pygame.sprite.Sprite):
         self.y = float(self.rect.y)
 
     def update(self):
-        # bullet move
+        # Bullet move
         self.y -= self.speed
         self.rect.y = self.y
 
-    def bullet_render(self, ):
-        # bullet rendering
+    def bullet_render(self):
+        # Bullet rendering
         pygame.draw.rect(self.screen, self.color, self.rect)
