@@ -1,4 +1,4 @@
-# Space_invaders_Python
+# Space invaders Python
 
 <p>
   <a href="https://github.com/drylikov/Space_invaders_Python/actions/workflows/ci.yml">
