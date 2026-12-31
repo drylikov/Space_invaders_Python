@@ -1,14 +1,13 @@
-from tkinter import S
 import pygame
+from pygame.sprite import Group
 from ship import Ship
 import control
-from pygame.sprite import Group
 
 
 def run():
     pygame.init()
     screen = pygame.display.set_mode((700, 800))
-    pygame.display.set_caption("space invaders")
+    pygame.display.set_caption("Space Invaders")
     bg_color = (14, 21, 37)
     ship = Ship(screen)
     bullets = Group()
@@ -23,4 +22,5 @@ def run():
         control.update_aliens(aliens)
 
 
-run()
+if __name__ == "__main__":
+    run()
